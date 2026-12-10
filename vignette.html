@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#05070b" />
+<title>Виньетка 11 «А» — Тогда и Сейчас</title>
+<style>
+:root{--a:#5ef2c2;--a-rgb:94,242,194;--bg:#05070b;--fg:#eef3f8;--mut:rgba(238,243,248,.58);--line:rgba(255,255,255,.1);--glass:rgba(255,255,255,.055);--ease:cubic-bezier(.2,.9,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60vw 50vw at 10% 0%,rgba(var(--a-rgb),.16),transparent 60%),radial-gradient(55vw 50vw at 100% 100%,rgba(139,123,255,.18),transparent 60%)}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;transition:opacity .4s}
+.grain{position:fixed;inset:-50%;z-index:3;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.cursor{position:fixed;left:0;top:0;width:360px;height:360px;margin:-180px 0 0 -180px;z-index:1;pointer-events:none;background:radial-gradient(circle,rgba(var(--a-rgb),.14),transparent 62%);mix-blend-mode:screen;opacity:0;transition:opacity .4s}
+main,footer{position:relative;z-index:2}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* NAV */
+.nav{position:fixed;z-index:40;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;max-width:1240px;margin:auto;display:flex;align-items:center;gap:14px;padding:8px 10px 8px 8px;border-radius:999px;background:rgba(10,14,20,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line)}
+.avatar-btn{position:relative;width:46px;height:46px;border-radius:50%;flex:none;transition:transform .5s var(--ease)}
+.avatar-btn:hover{transform:scale(1.08) rotate(-4deg)}
+.avatar-btn .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--a),#8b7bff,#ff7ad9,var(--a));animation:spin 6s linear infinite}
+.avatar-btn .av{position:absolute;inset:2.5px;border-radius:50%;background:#0a0f15;display:grid;place-items:center;font-weight:800;font-size:14px;letter-spacing:-.02em}
+.avatar-btn .pulse{position:absolute;inset:-4px;border-radius:50%;border:1.5px solid rgba(var(--a-rgb),.6);animation:pulse 2.4s ease-out infinite}
+.avatar-btn.flip{animation:flipav .9s var(--ease)}
+@keyframes flipav{to{transform:rotateY(360deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.brand{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand b{font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+.brand small{font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mut);transition:.25s}
+.links a:hover{color:var(--fg);background:var(--glass)}
+.nav .btn{padding:10px 16px;font-size:13px}
+.nav .spacer{margin-left:auto}
+.links+.btn{margin-left:0}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 26px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .3s var(--ease),box-shadow .3s,background .3s;will-change:transform}
+.btn.primary{background:var(--a);color:#03110b;box-shadow:0 10px 40px -8px rgba(var(--a-rgb),.7)}
+.btn.primary:hover{box-shadow:0 14px 56px -6px rgba(var(--a-rgb),.9)}
+.btn.ghost{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn.on{background:var(--a);color:#03110b}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;align-items:center;padding:120px clamp(20px,5vw,72px) 70px;position:relative}
+.hero-in{width:100%;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--mut);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--a);box-shadow:0 0 12px var(--a);animation:blink 1.8s infinite}
+@keyframes blink{50%{opacity:.35}}
+.mega{margin:22px 0 8px;font-size:clamp(72px,15vw,210px);line-height:.92;font-weight:800;letter-spacing:-.055em;color:#fff;text-shadow:0 0 80px rgba(var(--a-rgb),.35);overflow:hidden;padding-bottom:.06em}
+.mega .ch{display:inline-block;animation:chIn 1.1s var(--ease) both;animation-delay:calc(var(--i)*80ms + .15s)}
+.mega.static .ch{animation:none}
+@keyframes chIn{from{transform:translateY(105%) rotate(6deg);opacity:0}to{transform:none;opacity:1}}
+.sub{font-size:clamp(20px,2.6vw,32px);font-weight:600;letter-spacing:-.02em;max-width:620px;color:#fff}
+.sub em{font-style:normal;color:var(--a)}
+.lead{margin-top:14px;max-width:520px;color:var(--mut);font-size:clamp(15px,1.6vw,18px)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.chip{padding:9px 15px;border-radius:14px;background:var(--glass);border:1px solid var(--line);font-size:13px;color:var(--mut)}
+.chip b{color:#fff;font-size:15px;margin-right:4px}
+.scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-hint::after{content:"";width:1px;height:34px;background:linear-gradient(var(--a),transparent);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.phone-fb{display:none;max-width:270px;margin:0 auto;border-radius:42px;border:10px solid #151a22;background:#000;overflow:hidden;box-shadow:0 40px 100px -20px rgba(var(--a-rgb),.35)}
+.phone-fb canvas{display:block;width:100%;height:auto}
+.no-3d .phone-fb{display:block}
+
+/* MARQUEE */
+.marquee{position:relative;overflow:hidden;padding:26px 0;border-block:1px solid var(--line);background:rgba(5,7,11,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transform:rotate(-1.4deg);margin:10px -2vw}
+.marquee-track{display:flex;width:max-content;animation:mq 32s linear infinite}
+.marquee span{font-size:clamp(34px,6vw,76px);font-weight:800;letter-spacing:-.04em;white-space:nowrap;padding-right:.5em;-webkit-text-stroke:1.5px rgba(255,255,255,.55);color:transparent}
+.marquee span:nth-child(even){color:var(--a);-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.sec{padding:clamp(80px,11vw,150px) clamp(20px,5vw,72px)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--a)}
+.h2{font-size:clamp(34px,5.6vw,72px);line-height:1;font-weight:800;letter-spacing:-.045em;margin:12px 0 14px;max-width:900px}
+.h2 em{font-style:normal;background:linear-gradient(100deg,var(--a),#8b7bff 70%,#ff7ad9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.p{color:var(--mut);max-width:620px;font-size:clamp(15px,1.5vw,18px)}
+.rv-on .rv{opacity:0;transform:translateY(46px);filter:blur(8px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:var(--d,0s)}
+.rv-on .rv.in{opacity:1;transform:none;filter:none}
+
+/* TOGGLE */
+.toggle{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(620px,100%);margin:34px 0 14px;padding:6px;border-radius:999px;background:rgba(10,14,20,.7);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.toggle .thumb{position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 6px);border-radius:999px;background:linear-gradient(110deg,var(--a),#8b7bff);box-shadow:0 8px 30px -6px rgba(var(--a-rgb),.7);transition:transform .6s var(--ease)}
+body[data-mode=then] .toggle .thumb{transform:translateX(calc(100% + 0px))}
+.toggle button{position:relative;z-index:1;padding:11px 8px;border-radius:999px;text-align:center;transition:color .3s;color:var(--mut)}
+.toggle button b{display:block;font-size:clamp(12px,1.6vw,16px);line-height:1.2}
+.toggle button small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.toggle button.on{color:#03110b}
+.edit-note{font-size:13px;color:var(--mut);max-width:560px;display:none}
+.editing .edit-note{display:block}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(214px,1fr));gap:18px;margin-top:34px;perspective:1200px}
+.cell.t{grid-column:span 2}
+.p-card{position:relative;display:block;width:100%;border-radius:26px;overflow:hidden;text-align:left;background:#0b1016;border:1px solid var(--line);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .35s var(--ease),box-shadow .45s,border-color .45s;cursor:pointer;outline-offset:3px}
+.p-card:hover,.p-card:focus-visible{--ty:-8px;border-color:hsla(var(--h),90%,70%,.6);box-shadow:0 0 0 1px hsla(var(--h),90%,70%,.35),0 28px 70px -22px hsla(var(--h),90%,60%,.65)}
+.p-card::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.2),transparent 62%)}
+.p-card:hover::before{opacity:1}
+.ph{position:relative;aspect-ratio:4/5;overflow:hidden}
+.cell.t .ph{aspect-ratio:8/5}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s var(--ease),transform 1.4s var(--ease),filter .9s;-webkit-user-drag:none}
+.p-card:hover .ph img{transform:scale(1.06)}
+.im-then{opacity:0;filter:sepia(.6) contrast(1.05) saturate(.8) brightness(.95)}
+body[data-mode=then] .im-now{opacity:0;transform:scale(1.1)}
+body[data-mode=then] .im-then{opacity:1}
+.shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(3,5,8,.92),rgba(3,5,8,.1) 55%,transparent)}
+body[data-mode=then] .shade{background:linear-gradient(to top,rgba(30,16,4,.92),rgba(40,22,6,.12) 55%,rgba(30,16,4,.2))}
+.meta{position:absolute;left:0;right:0;bottom:0;padding:16px}
+.meta h3{font-size:clamp(17px,1.9vw,21px);line-height:1.15;letter-spacing:-.02em}
+.meta .role{margin-top:3px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:hsl(var(--h),95%,78%)}
+.meta .q{margin-top:8px;font-size:12.5px;font-style:italic;color:rgba(255,255,255,.75);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.badge{position:absolute;z-index:4;left:12px;top:12px;padding:6px 12px;border-radius:999px;background:#ffd36b;color:#3a2600;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.edit-only{display:none}
+.editing .edit-only{display:inline-flex}
+.up{position:absolute;z-index:5;right:12px;top:12px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:#2a1a6b;font-size:12px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:transform .25s}
+.up:hover{transform:scale(1.07)}
+
+/* STATS */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.tile{padding:26px;border-radius:28px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);position:relative;overflow:hidden;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s var(--ease),border-color .4s}
+.tile:hover{transform:translateY(-6px);border-color:rgba(var(--a-rgb),.5)}
+.tile::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(var(--a-rgb),.35),transparent 70%)}
+.tile .lab{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.tile .num{font-size:clamp(46px,6vw,84px);line-height:1;font-weight:800;letter-spacing:-.05em}
+.tile .num small{font-size:.38em;color:var(--mut);letter-spacing:0;margin-left:4px}
+.tile .name{font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15;letter-spacing:-.02em}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--a),#8b7bff);transition:width 1s var(--ease)}
+
+/* SETTINGS */
+.set-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;margin-top:40px}
+.panel{padding:clamp(20px,3vw,32px);border-radius:30px;background:rgba(10,14,20,.66);border:1px solid var(--line);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.panel h3{font-size:18px;letter-spacing:-.01em;margin-bottom:4px}
+.panel .hint{font-size:13px;color:var(--mut);margin-bottom:18px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.field input{width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:16px;transition:border-color .25s,background .25s;outline:none}
+.field input:focus{border-color:var(--a);background:rgba(255,255,255,.08)}
+.sw-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.sw-row:last-of-type{border-bottom:0}
+.sw-row b{display:block;font-size:15px}
+.sw-row span{font-size:12.5px;color:var(--mut)}
+.sw{position:relative;flex:none;width:54px;height:32px}
+.sw input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;z-index:2}
+.sw i{position:absolute;inset:0;border-radius:99px;background:rgba(255,255,255,.14);transition:background .3s}
+.sw i::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .35s var(--ease)}
+.sw input:checked+i{background:var(--a)}
+.sw input:checked+i::after{transform:translateX(22px);background:#03110b}
+.swatches{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.swatch{width:40px;height:40px;border-radius:50%;background:var(--c);border:3px solid transparent;box-shadow:0 0 0 1px rgba(255,255,255,.2);transition:transform .3s var(--ease)}
+.swatch:hover{transform:scale(1.12)}
+.swatch.on{border-color:#05070b;box-shadow:0 0 0 3px var(--c)}
+.panel .btn{margin-top:18px;padding:12px 20px;font-size:14px}
+
+/* FAQ */
+.faq{margin-top:40px;display:grid;gap:12px;max-width:860px}
+.faq details{border-radius:24px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:border-color .3s,background .3s}
+.faq details[open]{border-color:rgba(var(--a-rgb),.5);background:rgba(255,255,255,.08)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-weight:700;font-size:clamp(15px,1.7vw,18px)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);font-size:22px;transition:transform .4s var(--ease),background .3s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--a);color:#03110b}
+.faq .ans{padding:0 24px 22px;color:var(--mut);font-size:15px;animation:ans .5s var(--ease)}
+.faq code{background:rgba(255,255,255,.1);padding:2px 7px;border-radius:7px;color:#fff;font-size:.9em}
+@keyframes ans{from{opacity:0;transform:translateY(-8px)}}
+footer{padding:50px clamp(20px,5vw,72px) 60px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line);background:rgba(5,7,11,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+footer button{color:var(--a);font-weight:700}
+
+/* OVERLAYS */
+.overlay{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:14px;perspective:1600px}
+.scrim{position:absolute;inset:0;background:rgba(2,4,8,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity .5s}
+.overlay.open .scrim{opacity:1}
+.m-card{position:relative;width:min(940px,100%);max-height:94vh;overflow:auto;border-radius:34px;padding:clamp(18px,3vw,34px);display:grid;grid-template-columns:1fr 1fr;gap:26px;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04)),rgba(10,14,20,.88);border:1px solid rgba(255,255,255,.2);box-shadow:0 40px 120px -20px hsla(var(--h,160),85%,55%,.55);transform:rotateY(-95deg) scale(.82);opacity:0;transition:transform .85s var(--ease),opacity .45s;transform-style:preserve-3d;scrollbar-width:none}
+.m-card::-webkit-scrollbar{display:none}
+.overlay.open .m-card{transform:none;opacity:1}
+.x{position:absolute;right:14px;top:14px;z-index:6;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);font-size:18px;transition:transform .4s var(--ease),background .3s;display:grid;place-items:center}
+.x:hover{transform:rotate(90deg);background:rgba(255,255,255,.25)}
+.tabs{display:inline-flex;padding:4px;border-radius:999px;background:rgba(0,0,0,.4);margin-bottom:12px;font-size:12px;font-weight:700}
+.tabs button{padding:8px 16px;border-radius:999px;color:var(--mut);transition:.25s}
+.tabs button.on{background:#fff;color:#2a1a6b}
+.cmp{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 24px 60px -20px rgba(0,0,0,.8);user-select:none;-webkit-user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.cmp .before{filter:sepia(.35) saturate(.9)}
+.tag{position:absolute;top:12px;padding:6px 12px;border-radius:99px;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.tag.l{left:12px}.tag.r{right:12px}
+.handle{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 14px #fff;pointer-events:none}
+.handle::after{content:"⇆";position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:#fff;color:#4b2fd1;display:grid;place-items:center;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:3}
+.fl-img{transition:opacity .8s,transform .9s var(--ease),filter .8s}
+.fl-img.now{opacity:0;transform:scale(1.15);filter:blur(14px) brightness(1.5)}
+.show-now .fl-img.now{opacity:1;transform:none;filter:none}
+.show-now .fl-img.child{opacity:0;transform:scale(.95)}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
+.fl-btn{position:absolute;z-index:5;left:50%;bottom:16px;transform:translateX(-50%);padding:12px 22px;border-radius:99px;background:#fff;color:#4b2fd1;font-weight:800;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.4);white-space:nowrap}
+.upl{display:none;flex-wrap:wrap;gap:8px;margin-top:12px}
+.editing .upl{display:flex}
+.upl button{position:static;padding:8px 14px}
+.m-info{display:flex;flex-direction:column;justify-content:center}
+.m-info .role{font-size:12px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:hsl(var(--h,160),95%,78%)}
+.m-info h2{font-size:clamp(36px,5vw,58px);line-height:1;letter-spacing:-.045em;margin-top:8px}
+.m-info h2 span{display:block;font-weight:500;color:rgba(255,255,255,.78)}
+.m-info blockquote{margin-top:14px;padding-left:14px;border-left:2px solid hsl(var(--h,160),90%,70%);font-style:italic;color:rgba(255,255,255,.78);font-size:15px}
+.facts{display:grid;gap:10px;margin-top:20px}
+.fact{padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);opacity:0;transform:translateX(26px);transition:.7s var(--ease)}
+.overlay.open .fact{opacity:1;transform:none;transition-delay:calc(.35s + var(--i)*.1s)}
+.fact small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.fact div{font-size:14.5px;font-weight:600;line-height:1.35;margin-top:2px}
+.confetti{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:90}
+.confetti i{position:absolute;display:block}
+
+/* TELEGRAM CARD */
+.tg-card{position:relative;width:min(430px,100%);max-height:92vh;overflow:auto;border-radius:30px;background:#0e1319;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 120px -20px rgba(var(--a-rgb),.45);transform:scale(.12) rotateY(-110deg);opacity:0;transition:transform .85s var(--ease),opacity .4s;scrollbar-width:none}
+.tg-card::-webkit-scrollbar{display:none}
+.overlay.open .tg-card{transform:none;opacity:1}
+.tg-cover{position:relative;height:158px;overflow:hidden;background:linear-gradient(120deg,#0f5e52,var(--a) 45%,#7b6bff)}
+.tg-cover i{position:absolute;border-radius:50%;background:rgba(255,255,255,.2);filter:blur(2px);animation:float 6s ease-in-out infinite}
+.tg-cover i:nth-child(1){width:120px;height:120px;left:-30px;top:-30px}
+.tg-cover i:nth-child(2){width:80px;height:80px;right:40px;top:40px;animation-delay:-2s}
+.tg-cover i:nth-child(3){width:46px;height:46px;left:45%;bottom:-10px;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-14px)}}
+.tg-avatar{position:relative;width:108px;height:108px;margin:-54px auto 0;border-radius:50%;border:5px solid #0e1319;display:grid;place-items:center;font-size:36px;font-weight:800;color:#03110b;background:conic-gradient(from 0deg,var(--a),#8b7bff,#ff7ad9,var(--a))}
+.tg-avatar span{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),#7b6bff)}
+.tg-body{padding:12px 20px 24px;text-align:center}
+.tg-body h3{font-size:24px;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:8px}
+.verified{width:20px;height:20px;border-radius:50%;background:#3aa0ff;display:inline-grid;place-items:center;font-size:12px;color:#fff}
+.tg-status{font-size:14px;color:var(--a);margin-top:2px}
+.tg-bio{margin:14px 0 0;color:var(--mut);font-size:14px;text-align:left;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.05)}
+.tg-bio code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px;color:#fff}
+.tg-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tg-actions button{padding:12px;border-radius:16px;background:rgba(var(--a-rgb),.14);color:var(--a);font-weight:700;font-size:14px;transition:.3s}
+.tg-actions button:hover{background:rgba(var(--a-rgb),.28)}
+.tg-label{margin:20px 0 8px;text-align:left;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--a)}
+.cr-row{display:flex;align-items:center;gap:12px;padding:10px;border-radius:18px;text-align:left;transition:background .25s}
+.cr-row:hover{background:rgba(255,255,255,.05)}
+.cr-av{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;background:linear-gradient(135deg,hsl(var(--h),80%,58%),hsl(calc(var(--h) + 50),75%,40%))}
+.cr-tx{flex:1;min-width:0}
+.cr-tx b{display:block;font-size:16px;line-height:1.2}
+@media(max-width:560px){.cr-row{flex-wrap:wrap}.cr-h{width:100%;justify-content:space-between;padding-left:64px;margin-top:-6px}}
+.cr-tx .role{font-size:12.5px;color:var(--mut)}
+.cr-h{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--a);font-weight:600}
+.icon-btn{width:34px;height:34px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:15px;transition:.25s}
+.icon-btn:hover{background:var(--a);color:#03110b}
+.editing [contenteditable]{outline:1px dashed rgba(var(--a-rgb),.7);outline-offset:3px;border-radius:4px}
+.toast{position:fixed;z-index:100;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;padding:12px 20px;border-radius:99px;background:#fff;color:#05110c;font-weight:700;font-size:14px;transition:.5s var(--ease);pointer-events:none;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+@media(max-width:900px){
+ .hero{align-items:flex-start;padding-top:104px}
+ .hero-in{grid-template-columns:1fr}
+ .hero-space{height:40vh}
+ .bento{grid-template-columns:1fr 1fr}
+ .set-grid{grid-template-columns:1fr}
+ .m-card{grid-template-columns:1fr;gap:18px}
+}
+@media(max-width:760px){.links{display:none}.nav .spacer{display:none}.brand{flex:1}}
+@media(max-width:560px){
+ .grid{grid-template-columns:1fr 1fr;gap:12px}
+ .cell.t .ph{aspect-ratio:16/10}
+ .fields{grid-template-columns:1fr}
+ .meta{padding:12px}.meta .q{display:none}
+ .tg-body{padding-inline:14px}
+}
+@media(hover:none){.cursor{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.grain{display:none}}
+</style>
+</head>
+<body data-mode="now">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<header class="nav">
+  <button class="avatar-btn" id="avatarBtn" aria-label="Открыть карточку создателей">
+    <span class="ring"></span><span class="pulse"></span><span class="av" id="avText">11А</span>
+  </button>
+  <div class="brand"><b data-cfg="title">11 «А»</b><small><span data-cfg="school"></span> · <span data-cfg="year"></span></small></div>
+  <nav class="links" aria-label="Разделы">
+    <a href="#class">Класс</a><a href="#stats">Цифры</a><a href="#settings">Настройки</a><a href="#faq">FAQ</a>
+  </nav>
+  <button class="btn ghost mag" id="editBtn">✎ Редактировать</button>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero-in">
+      <div>
+        <p class="eyebrow"><i></i><span><span data-cfg="school"></span> · выпуск <span data-cfg="year"></span></span></p>
+        <h1 class="mega" id="heroTitle">11 «А»</h1>
+        <p class="sub"><span data-cfg="motto"></span></p>
+        <p class="lead">Цифровая виньетка выпускного класса. Переключайте «Тогда» и «Сейчас», открывайте карточки и сравнивайте детские и выпускные фото.</p>
+        <div class="cta">
+          <a class="btn primary mag" href="#class">Смотреть класс →</a>
+          <button class="btn ghost mag" id="heroCreators">Создатели</button>
+        </div>
+        <div class="chips">
+          <span class="chip"><b id="chipStudents">12</b>выпускников</span>
+          <span class="chip"><b>1</b>классный руководитель</span>
+          <span class="chip"><b>11</b>лет вместе</span>
+        </div>
+        <div class="hero-space"></div>
+      </div>
+      <div class="phone-fb" id="phoneFb" aria-label="Предпросмотр профиля"></div>
+    </div>
+    <div class="scroll-hint">листайте</div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+  <section class="sec" id="class">
+    <div class="wrap">
+      <p class="kicker rv">Класс</p>
+      <h2 class="h2 rv" style="--d:.05s">Тогда и сейчас — <em>один класс</em></h2>
+      <p class="p rv" style="--d:.1s">Переключатель меняет все фотографии сразу. Нажмите на карточку — откроется профиль с сравнением «до / после».</p>
+      <div class="toggle rv" id="toggle" role="tablist" style="--d:.15s">
+        <span class="thumb"></span>
+        <button class="on" data-m="now" role="tab"><b>11 класс</b><small>Сейчас</small></button>
+        <button data-m="then" role="tab"><b>Архив / Младшие классы</b><small>Тогда</small></button>
+      </div>
+      <p class="edit-note">Режим редактирования: нажмите «Загрузить» на карточке, чтобы подставить фото с устройства. Это предпросмотр — после обновления страницы фото пропадут. Чтобы сохранить навсегда, впишите ссылки в массив <code>students</code> в начале файла.</p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="stats">
+    <div class="wrap">
+      <p class="kicker rv">Цифры</p>
+      <h2 class="h2 rv" style="--d:.05s">Одиннадцать лет <em>в цифрах</em></h2>
+      <div class="bento">
+        <div class="tile rv"><span class="lab">Выпускников</span><span class="num" id="stStudents" data-count="12">0</span></div>
+        <div class="tile rv" style="--d:.08s"><span class="lab">Лет вместе</span><span class="num" data-count="11">0</span></div>
+        <div class="tile rv" style="--d:.16s"><span class="lab">Фото заполнено</span><div><span class="num" id="stPhotos">0<small>%</small></span><div class="bar"><i id="stBar"></i></div></div></div>
+        <div class="tile rv" style="--d:.24s"><span class="lab">Классный руководитель</span><span class="name" id="stTeacher"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="settings">
+    <div class="wrap">
+      <p class="kicker rv">Настройки</p>
+      <h2 class="h2 rv" style="--d:.05s">Настройте виньетку <em>под себя</em></h2>
+      <p class="p rv" style="--d:.1s">Изменения видны сразу — в шапке и на экране 3D-телефона. Настройки сохраняются в этом браузере.</p>
+      <div class="set-grid">
+        <div class="panel rv" style="--d:.1s">
+          <h3>Данные класса</h3><p class="hint">Название, школа, год и девиз.</p>
+          <div class="fields">
+            <div class="field"><label for="f-title">Класс</label><input id="f-title" data-bind="title" maxlength="14" autocomplete="off" /></div>
+            <div class="field"><label for="f-year">Год выпуска</label><input id="f-year" data-bind="year" maxlength="4" inputmode="numeric" autocomplete="off" /></div>
+            <div class="field full"><label for="f-school">Школа</label><input id="f-school" data-bind="school" maxlength="40" autocomplete="off" /></div>
+            <div class="field full"><label for="f-motto">Девиз</label><input id="f-motto" data-bind="motto" maxlength="70" autocomplete="off" /></div>
+          </div>
+          <div class="field full" style="margin-top:20px"><label>Цвет акцента</label>
+            <div class="swatches" id="swatches"></div>
+          </div>
+        </div>
+        <div class="panel rv" style="--d:.2s">
+          <h3>Режимы</h3><p class="hint">Включайте и выключайте эффекты.</p>
+          <div class="sw-row"><div><b>3D-сцена</b><span>Телефон и плавающие объекты. Выключите, если тормозит.</span></div><label class="sw"><input type="checkbox" id="swFx" checked /><i></i></label></div>
+          <div class="sw-row"><div><b>Частицы</b><span>Мерцающая пыль в 3D-сцене.</span></div><label class="sw"><input type="checkbox" id="swParticles" checked /><i></i></label></div>
+          <div class="sw-row"><div><b>Режим редактирования</b><span>Загрузка фото и правка имён создателей.</span></div><label class="sw"><input type="checkbox" id="swEdit" /><i></i></label></div>
+          <button class="btn ghost" id="resetBtn">Сбросить настройки</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <p class="kicker rv">FAQ</p>
+      <h2 class="h2 rv" style="--d:.05s">Частые <em>вопросы</em></h2>
+      <div class="faq">
+        <details class="rv"><summary>Как подставить свои фото?</summary><div class="ans">Откройте файл в редакторе и найдите массив <code>students</code> в самом начале скрипта. У каждого человека три поля: <code>photoNow</code>, <code>photoChild</code> и <code>photoArchive</code>. Вставьте ссылку или путь к файлу рядом с этим html, например <code>photos/anna-now.jpg</code>.</div></details>
+        <details class="rv" style="--d:.05s"><summary>Как проверить фото, не правя код?</summary><div class="ans">Включите «Режим редактирования» (кнопка вверху) и нажмите «Загрузить» на карточке или в профиле. Это предпросмотр: после обновления страницы фото исчезнут.</div></details>
+        <details class="rv" style="--d:.1s"><summary>Как изменить имена создателей?</summary><div class="ans">Нажмите на аватар в шапке, включите режим редактирования и кликните по имени, роли или нику. Навсегда — правьте массив <code>CREATORS</code> в начале файла.</div></details>
+        <details class="rv" style="--d:.15s"><summary>Что показывает экран телефона?</summary><div class="ans">Профиль класса. Если навести курсор на карточку или открыть профиль человека, экран покажет его данные. Экран отрисован в высоком разрешении, поэтому текст остаётся чётким даже вблизи.</div></details>
+        <details class="rv" style="--d:.2s"><summary>Анимации тормозят. Что делать?</summary><div class="ans">В разделе «Настройки» выключите «3D-сцену» или «Частицы». Телефон останется на странице в обычном виде.</div></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><span data-cfg="title"></span> · <span data-cfg="school"></span> · выпуск <span data-cfg="year"></span></p>
+  <p style="margin-top:8px">Сделано с любовью. <button id="footCreators">Создатели</button></p>
+</footer>
+
+<!-- Модальное окно профиля -->
+<div class="overlay" id="modal" hidden>
+  <div class="scrim" data-close></div>
+  <div class="m-card" id="mCard" role="dialog" aria-modal="true" aria-label="Профиль"></div>
+  <div class="confetti" id="confetti"></div>
+</div>
+
+<!-- Карточка создателей в стиле Telegram -->
+<div class="overlay" id="creators" hidden>
+  <div class="scrim" data-close></div>
+  <div class="tg-card" id="tgCard" role="dialog" aria-modal="true" aria-label="Создатели">
+    <div class="tg-cover"><i></i><i></i><i></i><button class="x" data-close aria-label="Закрыть">✕</button></div>
+    <div class="tg-avatar"><span id="tgAv">11А</span></div>
+    <div class="tg-body">
+      <h3>Создатели <span class="verified">✓</span></h3>
+      <p class="tg-status" id="tgStatus">3 участника · в сети</p>
+      <p class="tg-bio">Люди, которые собрали эту виньетку. Имена и ники меняются в массиве <code>CREATORS</code> в начале файла или прямо здесь — в режиме редактирования.</p>
+      <div class="tg-actions"><button id="crWrite">✉ Написать</button><button id="crCopyAll">⧉ Копировать ники</button></div>
+      <p class="tg-label">Участники</p>
+      <div id="crList"></div>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="file" accept="image/*" hidden />
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   ✏️  ВАШИ ДАННЫЕ — ЗАМЕНИТЕ ЗДЕСЬ
+   ═══════════════════════════════════════════════════════════════
+   У каждого человека три поля с фотографиями:
+     photoNow     — современное фото 11 класса (режим «Сейчас»)
+     photoChild   — детское фото (для сравнения «до / после»)
+     photoArchive — архивный снимок младших классов (режим «Тогда»;
+                    если пусто — берётся photoChild)
+   Вместо '' вставьте ссылку 'https://…/photo.jpg' или путь
+   к файлу рядом с этим html: 'photos/anna-now.jpg'.
+   Пока поле пустое — показывается заглушка с инициалами.
+   ═══════════════════════════════════════════════════════════════ */
+
+// 🏫 ДАННЫЕ КЛАССА (меняются и в разделе «Настройки»)
+const CLASS_INFO = {
+  title: '11 «А»',
+  school: 'Школа №1',
+  year: '2027',
+  motto: 'Одиннадцать лет — одна история',
+  accent: '#5ef2c2',
+};
+
+// 👥 СОЗДАТЕЛИ (карточка по клику на аватар в шапке)
+// url — ссылка на профиль (например 'https://t.me/ваш_ник'); если пусто — ник просто копируется
+const CREATORS = [
+  { name: 'Имя Фамилия',   handle: '@creator_one',   role: 'Идея и дизайн',   url: '', hue: 160 },
+  { name: 'Имя Фамилия',   handle: '@creator_two',   role: 'Фото и архив',    url: '', hue: 265 },
+  { name: 'Имя Фамилия',   handle: '@creator_three', role: 'Тексты и цитаты', url: '', hue: 330 },
+];
+
+// 👩‍🏫 КЛАССНЫЙ РУКОВОДИТЕЛЬ
+const teacher = {
+  id: 'teacher', isTeacher: true,
+  name: 'Елена', surname: 'Викторовна Орлова', role: 'Классный руководитель',
+  quote: 'Вы выросли — а я всё так же горжусь каждым из вас.',
+  funFact: 'За 11 лет собрала коллекцию из 200+ открыток, которые дарили ученики.',
+  favSubject: 'Литература',
+  dream: 'Увидеть, как вы меняете мир, и получить открытку из каждого города.',
+  photoNow: '',      // ← фото сейчас
+  photoChild: '',    // ← фото в молодости (необязательно)
+  photoArchive: '',  // ← архивное фото
+  hue: 40,
+};
+
+// 🎓 УЧЕНИКИ (можно добавлять и удалять строки — сетка подстроится сама)
+const students = [
+  { id: 's1',  name: 'Анна',    surname: 'Соколова', role: 'Староста',          quote: 'Порядок — это когда все знают, где что лежит.',
+    funFact: 'Однажды спрятала звонок, чтобы дописать контрольную.', favSubject: 'Математика', dream: 'Поступить в МГУ на прикладную математику.',
+    photoNow: '', photoChild: '', photoArchive: '', hue: 262 },
+  { id: 's2',  name: 'Максим',  surname: 'Ковалёв',  role: 'Душа компании',     quote: 'Если скучно — значит, я ещё не пришёл.',
+    funFact: 'В 5 классе принёс на урок биологии живого хомяка «для наглядности».', favSubject: 'Физкультура', dream: 'Открыть свою студию звукозаписи.',
+    photoNow: '', photoChild: '', photoArchive: '', hue: 200 },
+  { id: 's3',  name: 'Дарья',   surname: 'Белова',   role: 'Художница класса',  quote: 'Любую стену можно превратить в холст.',
+    funFact: 'Нарисовала карикатуры на всех учителей — и ни один не обиделся.', favSubject: 'ИЗО', dream: 'Стать иллюстратором и выпустить свою книгу.',
+    photoNow: '', photoChild: '', photoArchive: '', hue: 330 },
+  { id: 's4',  name: 'Артём',   surname: 'Ильин',    role: 'Главный шахматист', quote: 'Я думаю на три хода вперёд. Обычно про обед.',
+    funFact: 'Обыграл учителя информатики на перемене и получил «5» авансом.', favSubject: 'Информатика', dream: 'Работать над искусственным интеллектом.',
+    photoNow: '', photoChild: '', photoArchive: '', hue: 170 },
+  { id: 's5',  name: 'Полина',  surname: 'Морозова', role: 'Голос класса',      quote: 'Если я запела — значит, урок закончился.',
+    funFact: 'Каждую школьную линейку начинала с гимна — и ни разу не сфальшивила.', favSubject: 'Литература', dream: 'Поступить в консерваторию.',
+    photoNow: '', photoChild: '', photoArchive: '', hue: 20 },
+  { id: 's6',  name: 'Никита',  surname: 'Орлов',    role: 'Спортсмен',         quote: 'Лучшая перемена — та, на которой есть мяч.',
+    funFact: 'Пробежал километр быстрее, чем физрук успел достать секундомер.', favSubject: 'Физкультура', dream: 'Стать тренером сборной.',
+    photoNow: '', photoChild: '', photoArchive: '', hue: 140 },
+  { id: 's7',  name: 'Мария',   surname: 'Фёдорова', role: 'Отличница',         quote: 'Конспект — лучший друг человека.',
+    funFact: 'Её тетради однажды отксерил весь параллельный класс.', favSubject: 'Химия', dream: 'Стать врачом-исследователем.',
+    photoNow: '', photoChild: '', photoArchive: '', hue: 300 },
+  { id: 's8',  name: 'Иван',    surname: 'Громов',   role: 'Фотограф класса',   quote: 'Подождите, не двигайтесь — вот так!',
+    funFact: 'Снял больше 3000 кадров школьной жизни — половина из них в этой виньетке.', favSubject: 'История', dream: 'Стать документалистом.',
+    photoNow: '', photoChild: '', photoArchive: '', hue: 55 },
+  { id: 's9',  name: 'Алиса',   surname: 'Тихонова', role: 'Мечтательница',     quote: 'Облака за окном интереснее доски. Простите.',
+    funFact: 'Придумала мир, где все наши учителя — коты.', favSubject: 'География', dream: 'Объехать 30 стран.',
+    photoNow: '', photoChild: '', photoArchive: '', hue: 220 },
+  { id: 's10', name: 'Егор',    surname: 'Васильев', role: 'Технарь',           quote: 'Выключите и включите снова — работает.',
+    funFact: 'Починил школьный проектор изолентой и обаянием.', favSubject: 'Физика', dream: 'Построить собственную ракету. Маленькую.',
+    photoNow: '', photoChild: '', photoArchive: '', hue: 190 },
+  { id: 's11', name: 'Софья',   surname: 'Лебедева', role: 'Организатор',       quote: 'Если есть план — есть и праздник.',
+    funFact: 'Организовала сюрприз для учителя, и он ничего не заподозрил.', favSubject: 'Обществознание', dream: 'Работать в сфере международных отношений.',
+    photoNow: '', photoChild: '', photoArchive: '', hue: 350 },
+  { id: 's12', name: 'Даниил',  surname: 'Крылов',   role: 'Юморист',           quote: 'Шутка — это домашка для мозга.',
+    funFact: 'Ни одна контрольная не обходилась без его записки «Удачи!» на последней странице.', favSubject: 'Английский', dream: 'Выступать на стендапе.',
+    photoNow: '', photoChild: '', photoArchive: '', hue: 85 },
+];
+
+/* ═══════════ дальше — код приложения, менять не обязательно ═══════════ */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const fullName = (p) => `${p.name} ${p.surname}`;
+const everyone = [teacher, ...students];
+const byId = (id) => everyone.find((p) => p.id === id);
+const initials = (s) => String(s).split(/\s+/).map((w) => w[0] || '').join('').slice(0, 2).toUpperCase();
+const FIELDS = { photoNow: 'Сейчас', photoChild: 'Детство', photoArchive: 'Архив' };
+const ACCENTS = ['#5ef2c2', '#8b7bff', '#ff7ad9', '#ffb84d', '#4cc3ff'];
+const FONT = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+
+const CFG = { ...CLASS_INFO };
+try { const saved = JSON.parse(localStorage.getItem('vignette-cfg') || 'null'); if (saved) Object.assign(CFG, saved); } catch (e) {}
+
+const state = { mode: 'now', edit: false, subject: null, fx: true, particles: true };
+const overrides = {}; // 'id:field' -> blob url (временные фото)
+let scene3d = null;
+
+/* ───────── Фото и заглушки ───────── */
+const phCache = new Map();
+function placeholder(name, label, hue) {
+  const key = name + label + hue;
+  if (phCache.has(key)) return phCache.get(key);
+  const ini = initials(name) || '?';
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='hsl(${hue},75%,60%)'/><stop offset='1' stop-color='hsl(${(hue + 60) % 360},70%,32%)'/></linearGradient></defs><rect width='400' height='500' fill='url(#g)'/><circle cx='340' cy='70' r='130' fill='#fff' opacity='.09'/><circle cx='50' cy='460' r='160' fill='#fff' opacity='.07'/><circle cx='200' cy='205' r='64' fill='#fff' opacity='.28'/><path d='M80 410Q200 275 320 410Z' fill='#fff' opacity='.28'/><text x='200' y='226' font-family='Georgia,serif' font-size='58' font-weight='700' text-anchor='middle' fill='#fff'>${esc(ini)}</text><text x='200' y='474' font-family='sans-serif' font-size='22' text-anchor='middle' fill='#fff' opacity='.85'>${esc(label)}</text></svg>`;
+  const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  phCache.set(key, url);
+  return url;
+}
+function getPhoto(p, field) {
+  const own = overrides[`${p.id}:${field}`] || p[field];
+  if (own) return own;
+  if (field === 'photoArchive') {
+    const child = overrides[`${p.id}:photoChild`] || p.photoChild;
+    if (child) return child;
+  }
+  const shift = { photoNow: 0, photoChild: 40, photoArchive: 80 }[field];
+  return placeholder(fullName(p), FIELDS[field], (p.hue + shift) % 360);
+}
+
+/* ───────── Toast ───────── */
+let toastT;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2000);
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const a = document.createElement('textarea'); a.value = text; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (_) {} a.remove(); }
+  toast('Скопировано: ' + text);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ЭКРАН ТЕЛЕФОНА — высокое разрешение на offscreen-canvas
+   Логический размер 640×1280, физический 1024×2048 (1280×2560 на
+   Retina). Текст и иконки остаются чёткими при приближении камеры.
+   ═══════════════════════════════════════════════════════════════ */
+const SCR = { canvas: document.createElement('canvas'), ctx: null, k: 1 };
+function initScreen(maxH) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  let w = dpr >= 2 ? 1280 : 1024;
+  if (maxH && w * 2 > maxH) w = Math.floor(maxH / 2);
+  SCR.canvas.width = w; SCR.canvas.height = w * 2; SCR.k = w / 640;
+  SCR.ctx = SCR.canvas.getContext('2d');
+}
+const imgCache = new Map();
+function getImg(url) {
+  const e = imgCache.get(url);
+  if (e) return e.ok ? e.img : null;
+  const img = new Image();
+  if (!/^(data:|blob:)/.test(url)) img.crossOrigin = 'anonymous';
+  const ent = { img, ok: false };
+  imgCache.set(url, ent);
+  img.onload = () => { ent.ok = true; redrawPhone(); };
+  img.onerror = () => { ent.ok = false; };
+  img.src = url;
+  return null;
+}
+function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`; }
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function wrapText(c, text, maxW, maxLines) {
+  const words = String(text).split(' '); const lines = []; let line = '';
+  for (const w of words) {
+    const t = line ? line + ' ' + w : w;
+    if (c.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t;
+  }
+  if (line) lines.push(line);
+  if (lines.length > maxLines) {
+    lines.length = maxLines; let l = lines[maxLines - 1];
+    while (c.measureText(l + '…').width > maxW && l.length) l = l.slice(0, -1);
+    lines[maxLines - 1] = l + '…';
+  }
+  return lines;
+}
+const avatarText = () => (CFG.title.replace(/[^0-9A-Za-zА-Яа-яЁё]/g, '').slice(0, 3) || '11А').toUpperCase();
+
+function drawScreen() {
+  const c = SCR.ctx; if (!c) return;
+  const A = CFG.accent, s = state.subject, hue = s ? s.hue : 160;
+  c.setTransform(SCR.k, 0, 0, SCR.k, 0, 0); c.clearRect(0, 0, 640, 1280);
+  let g = c.createLinearGradient(0, 0, 0, 1280); g.addColorStop(0, '#0c131b'); g.addColorStop(1, '#05080c');
+  c.fillStyle = g; c.fillRect(0, 0, 640, 1280);
+  g = c.createRadialGradient(320, 250, 10, 320, 250, 430);
+  g.addColorStop(0, rgba(A, .4)); g.addColorStop(.55, `hsla(${hue},80%,55%,.15)`); g.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = g; c.fillRect(0, 0, 640, 720);
+
+  // статус-бар
+  c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillStyle = '#fff'; c.font = `700 26px ${FONT}`; c.fillText('9:41', 48, 40);
+  c.fillStyle = '#000'; rr(c, 250, 18, 140, 42, 21); c.fill();
+  c.fillStyle = '#fff'; for (let i = 0; i < 4; i++) { rr(c, 470 + i * 12, 46 - (i + 1) * 6, 8, (i + 1) * 6 + 2, 2); c.fill(); }
+  c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 2; rr(c, 538, 28, 46, 22, 7); c.stroke(); c.fillStyle = '#fff'; rr(c, 542, 32, 32, 14, 4); c.fill();
+
+  // навигация
+  c.font = `600 28px ${FONT}`; c.fillStyle = A; c.textAlign = 'left'; c.fillText('‹ Назад', 40, 118);
+  c.textAlign = 'right'; c.fillText('Изм.', 600, 118);
+
+  // аватар
+  const cx = 320, cy = 262, r = 104;
+  const ring = c.createLinearGradient(cx - r, cy - r, cx + r, cy + r); ring.addColorStop(0, A); ring.addColorStop(.5, '#8b7bff'); ring.addColorStop(1, '#ff7ad9');
+  c.strokeStyle = ring; c.lineWidth = 8; c.beginPath(); c.arc(cx, cy, r + 10, 0, Math.PI * 2); c.stroke();
+  c.save(); c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.clip();
+  const img = s ? getImg(getPhoto(s, state.mode === 'now' ? 'photoNow' : 'photoArchive')) : null;
+  if (img && img.naturalWidth) {
+    const sc = Math.max(2 * r / img.naturalWidth, 2 * r / img.naturalHeight);
+    const iw = img.naturalWidth * sc, ih = img.naturalHeight * sc;
+    c.drawImage(img, cx - iw / 2, cy - ih / 2, iw, ih);
+  } else {
+    const ag = c.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+    ag.addColorStop(0, s ? `hsl(${hue},75%,58%)` : A); ag.addColorStop(1, s ? `hsl(${(hue + 60) % 360},70%,34%)` : '#7b6bff');
+    c.fillStyle = ag; c.fillRect(cx - r, cy - r, r * 2, r * 2);
+    c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = `800 74px ${FONT}`;
+    c.fillText(s ? initials(fullName(s)) : avatarText(), cx, cy + 4);
+  }
+  c.restore();
+
+  // имя
+  const name = s ? fullName(s) : CFG.title;
+  c.textAlign = 'center'; c.fillStyle = '#fff';
+  let fs = 48; c.font = `800 ${fs}px ${FONT}`;
+  while (c.measureText(name).width > 560 && fs > 26) { fs -= 2; c.font = `800 ${fs}px ${FONT}`; }
+  c.fillText(name, 320, 408);
+  c.font = `500 25px ${FONT}`; c.fillStyle = A;
+  c.fillText(s ? s.role : `${CFG.school} · выпуск ${CFG.year}`, 320, 452);
+
+  // кнопки действий
+  const acts = [['✉', 'Написать', false], [state.mode === 'now' ? '★' : '◷', state.mode === 'now' ? 'Сейчас' : 'Тогда', true], ['♥', 'Любимое', false]];
+  acts.forEach((a, i) => {
+    const x = 40 + i * 200, y = 494;
+    c.fillStyle = a[2] ? A : 'rgba(255,255,255,.07)'; rr(c, x, y, 180, 104, 28); c.fill();
+    c.fillStyle = a[2] ? '#03110b' : A; c.font = `600 36px ${FONT}`; c.textAlign = 'center'; c.fillText(a[0], x + 90, y + 36);
+    c.fillStyle = a[2] ? '#03110b' : 'rgba(255,255,255,.8)'; c.font = `600 22px ${FONT}`; c.fillText(a[1], x + 90, y + 76);
+  });
+
+  // карточка с данными
+  const rows = s
+    ? [['О себе', `«${s.quote}»`, 2], ['Любимый предмет', s.favSubject, 1], ['Мечта', s.dream, 2], ['Забавный факт', s.funFact, 2]]
+    : [['Девиз', CFG.motto, 2], ['Классный руководитель', fullName(teacher), 1], ['Выпускников', `${students.length} человек`, 1], ['Лет вместе', '11 лет', 1]];
+  c.font = `500 27px ${FONT}`;
+  const prepared = rows.map(([l, v, n]) => ({ l, lines: wrapText(c, v, 500, n) }));
+  const rowH = (r) => 30 + r.lines.length * 34 + 24;
+  let total = 20; prepared.forEach((r) => (total += rowH(r)));
+  const top = 628; total = Math.min(total, 1150 - top);
+  c.fillStyle = 'rgba(255,255,255,.055)'; rr(c, 40, top, 560, total, 32); c.fill();
+  c.strokeStyle = 'rgba(255,255,255,.09)'; c.lineWidth = 2; rr(c, 40, top, 560, total, 32); c.stroke();
+  let y = top + 20;
+  prepared.forEach((r, i) => {
+    if (y + rowH(r) > top + total + 4) return;
+    c.textAlign = 'left'; c.fillStyle = rgba(A, 1); c.font = `700 20px ${FONT}`; c.fillText(r.l.toUpperCase(), 72, y + 20);
+    c.fillStyle = '#fff'; c.font = `500 27px ${FONT}`;
+    r.lines.forEach((ln, j) => c.fillText(ln, 72, y + 56 + j * 34));
+    y += rowH(r);
+    if (i < prepared.length - 1) { c.fillStyle = 'rgba(255,255,255,.08)'; c.fillRect(72, y - 6, 496, 2); }
+  });
+
+  // нижняя панель
+  c.fillStyle = 'rgba(6,9,13,.95)'; c.fillRect(0, 1172, 640, 108);
+  c.fillStyle = 'rgba(255,255,255,.1)'; c.fillRect(0, 1172, 640, 2);
+  ['Профиль', 'Класс', 'Фото', 'Ещё'].forEach((t, i) => {
+    const x = 80 + i * 160, on = i === 0;
+    c.fillStyle = on ? A : 'rgba(255,255,255,.35)'; c.beginPath(); c.arc(x, 1208, 12, 0, Math.PI * 2); c.fill();
+    c.font = `600 20px ${FONT}`; c.textAlign = 'center'; c.fillText(t, x, 1246);
+  });
+  c.fillStyle = 'rgba(255,255,255,.6)'; rr(c, 230, 1266, 180, 7, 3.5); c.fill();
+}
+let rq = 0;
+function redrawPhone() {
+  if (rq) return;
+  rq = requestAnimationFrame(() => { rq = 0; drawScreen(); scene3d && scene3d.screenUpdated(); });
+}
+
+/* ───────── Конфиг и тема ───────── */
+function renderHeroTitle(noAnim) {
+  const h = $('#heroTitle'); h.innerHTML = '';
+  h.classList.toggle('static', !!noAnim);
+  [...CFG.title].forEach((ch, i) => {
+    const s = document.createElement('span');
+    s.className = 'ch'; s.style.setProperty('--i', i); s.textContent = ch === ' ' ? '\u00a0' : ch; h.appendChild(s);
+  });
+  h.setAttribute('aria-label', CFG.title);
+}
+function buildMarquee() {
+  const words = [`Выпуск ${CFG.year}`, 'Тогда', 'Сейчас', CFG.title, CFG.school, 'Навсегда'];
+  const one = words.map((w) => `<span>${esc(w)}</span><span>✦</span>`).join('');
+  $('#marquee').innerHTML = one + one + one + one;
+}
+function applyConfig(noAnim) {
+  const root = document.documentElement.style, n = parseInt(CFG.accent.slice(1), 16);
+  root.setProperty('--a', CFG.accent); root.setProperty('--a-rgb', `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`);
+  $$('[data-cfg]').forEach((el) => (el.textContent = CFG[el.dataset.cfg]));
+  $('#avText').textContent = avatarText(); $('#tgAv').textContent = avatarText();
+  document.title = `Виньетка ${CFG.title} — Тогда и Сейчас`;
+  renderHeroTitle(noAnim); buildMarquee();
+  $$('.swatch').forEach((b) => b.classList.toggle('on', b.dataset.c === CFG.accent));
+  try { localStorage.setItem('vignette-cfg', JSON.stringify(CFG)); } catch (e) {}
+  redrawPhone(); scene3d && scene3d.setAccent(CFG.accent);
+}
+
+/* ───────── Сетка карточек ───────── */
+function buildGrid() {
+  $('#grid').innerHTML = everyone.map((p, i) => `
+    <div class="cell rv ${p.isTeacher ? 't' : ''}" style="--d:${Math.min(i, 8) * 0.05}s">
+      <article class="p-card" data-id="${p.id}" tabindex="0" style="--h:${p.hue}" aria-label="${esc(fullName(p))}">
+        <div class="ph">
+          <img class="im-now" alt="${esc(fullName(p))}, сейчас" src="${getPhoto(p, 'photoNow')}" draggable="false" loading="lazy" />
+          <img class="im-then" alt="${esc(fullName(p))}, архив" src="${getPhoto(p, 'photoArchive')}" draggable="false" loading="lazy" />
+          <div class="shade"></div>
+          ${p.isTeacher ? '<span class="badge">★ Классный руководитель</span>' : ''}
+          <button class="up edit-only" data-up="mode" data-id="${p.id}">⇪ Загрузить</button>
+          <div class="meta"><h3>${esc(fullName(p))}</h3><p class="role">${esc(p.role)}</p><p class="q">«${esc(p.quote)}»</p></div>
+        </div>
+      </article>
+    </div>`).join('');
+}
+function refreshPhotos(id) {
+  const p = byId(id), card = $(`.p-card[data-id="${id}"]`);
+  if (card) { $('.im-now', card).src = getPhoto(p, 'photoNow'); $('.im-then', card).src = getPhoto(p, 'photoArchive'); }
+  if (modalId === id) { fillModalPhotos(); }
+  updateStats(); redrawPhone();
+}
+function updateStats() {
+  let filled = 0; const total = everyone.length * 3;
+  everyone.forEach((p) => Object.keys(FIELDS).forEach((f) => { if (p[f] || overrides[`${p.id}:${f}`]) filled++; }));
+  const pct = Math.round((filled / total) * 100);
+  $('#stPhotos').innerHTML = `${pct}<small>%</small>`; $('#stBar').style.width = pct + '%';
+  $('#stStudents').textContent = students.length; $('#stStudents').dataset.count = students.length;
+  $('#chipStudents').textContent = students.length; $('#stTeacher').textContent = fullName(teacher);
+}
+function setMode(m) {
+  if (state.mode === m) return;
+  state.mode = m; document.body.dataset.mode = m;
+  $$('#toggle button').forEach((b) => b.classList.toggle('on', b.dataset.m === m));
+  $$('.cell').forEach((c, i) => c.animate([{ transform: 'scale(.95) translateY(10px)' }, { transform: 'none' }], { duration: 650, delay: i * 28, easing: 'cubic-bezier(.2,.9,.2,1)' }));
+  redrawPhone();
+}
+
+/* ───────── Модальное окно ───────── */
+let modalId = null, lockCount = 0;
+function lock(on) { lockCount += on ? 1 : -1; document.body.style.overflow = lockCount > 0 ? 'hidden' : ''; }
+function fillModalPhotos() {
+  const p = byId(modalId); if (!p) return;
+  const now = getPhoto(p, 'photoNow'), child = getPhoto(p, 'photoChild');
+  $$('#mCard [data-ph="now"]').forEach((i) => (i.src = now)); $$('#mCard [data-ph="child"]').forEach((i) => (i.src = child));
+}
+function confetti(origin) {
+  const box = $('#confetti'); box.innerHTML = '';
+  const cols = ['#f9a8d4', '#a78bfa', '#67e8f9', '#fde68a', '#fdba74', '#86efac', CFG.accent];
+  for (let i = 0; i < 46; i++) {
+    const el = document.createElement('i'); const star = i % 3 === 0, sz = 8 + Math.random() * 10;
+    el.style.cssText = `width:${star ? 'auto' : sz + 'px'};height:${star ? 'auto' : sz * .6 + 'px'};background:${star ? 'none' : cols[i % cols.length]};color:${cols[i % cols.length]};font-size:${sz * 1.8}px;border-radius:2px`;
+    if (star) el.textContent = '✦';
+    box.appendChild(el);
+    const a = Math.PI * 2 * (i / 46) + Math.random() * .4, d = 180 + Math.random() * 300;
+    el.animate([{ transform: 'translate(0,0) scale(0) rotate(0)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d - 60}px) scale(1) rotate(${Math.random() * 540 - 270}deg)`, opacity: 1, offset: .6 }, { transform: `translate(${Math.cos(a) * d * 1.1}px,${Math.sin(a) * d + 160}px) scale(.8) rotate(${Math.random() * 720}deg)`, opacity: 0 }], { duration: 1500 + Math.random() * 700, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
+  }
+}
+function openModal(p) {
+  modalId = p.id; state.subject = p; redrawPhone();
+  const t = p.isTeacher, cl = t ? 'Раньше' : 'Детство', nl = t ? 'Сейчас' : '11 класс';
+  const facts = [['😄', 'Забавный факт', p.funFact], ['📚', 'Любимый предмет', p.favSubject], ['🚀', t ? 'Пожелание' : 'Мечта / планы', p.dream]];
+  const card = $('#mCard'); card.style.setProperty('--h', p.hue);
+  card.innerHTML = `
+    <button class="x" data-close aria-label="Закрыть">✕</button>
+    <div>
+      <div class="tabs"><button class="on" data-tab="slider">⇆ Слайдер</button><button data-tab="flash">✨ Вспышка</button></div>
+      <div class="cmp" id="cmpSlider">
+        <img data-ph="now" alt="" draggable="false" /><img class="before" data-ph="child" alt="" draggable="false" style="clip-path:inset(0 50% 0 0)" />
+        <span class="tag l">${cl}</span><span class="tag r">${nl}</span><div class="handle" style="left:50%"></div>
+        <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Сравнение: ${cl} и ${nl}" />
+      </div>
+      <div class="cmp" id="cmpFlash" hidden>
+        <img class="fl-img child before" data-ph="child" alt="" draggable="false" /><img class="fl-img now" data-ph="now" alt="" draggable="false" />
+        <span class="tag l" id="flTag">${cl}</span><div class="flash"></div>
+        <button class="fl-btn" id="flBtn">✨ Повзрослеть</button>
+      </div>
+      <div class="upl"><button class="up" data-up="photoChild" data-id="${p.id}">Детское фото</button><button class="up" data-up="photoNow" data-id="${p.id}">Фото сейчас</button><button class="up" data-up="photoArchive" data-id="${p.id}">Архив</button></div>
+    </div>
+    <div class="m-info">
+      <p class="role">${esc(p.role)}</p>
+      <h2>${esc(p.name)}<span>${esc(p.surname)}</span></h2>
+      <blockquote>«${esc(p.quote)}»</blockquote>
+      <div class="facts">${facts.map((f, i) => `<div class="fact" style="--i:${i}"><small>${f[0]} ${f[1]}</small><div>${esc(f[2])}</div></div>`).join('')}</div>
+    </div>`;
+  fillModalPhotos();
+  const range = $('.ba-range', card), before = $('#cmpSlider .before', card), handle = $('.handle', card);
+  range.addEventListener('input', () => { before.style.clipPath = `inset(0 ${100 - range.value}% 0 0)`; handle.style.left = range.value + '%'; });
+  $$('.tabs button', card).forEach((b) => b.addEventListener('click', () => {
+    $$('.tabs button', card).forEach((x) => x.classList.toggle('on', x === b));
+    $('#cmpSlider', card).hidden = b.dataset.tab !== 'slider'; $('#cmpFlash', card).hidden = b.dataset.tab !== 'flash';
+  }));
+  $('#flBtn', card).addEventListener('click', () => {
+    const f = $('#cmpFlash', card), fl = $('.flash', f);
+    fl.animate([{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: 0 }], { duration: 600 });
+    setTimeout(() => {
+      const now = f.classList.toggle('show-now');
+      $('#flTag', card).textContent = now ? nl : cl; $('#flBtn', card).textContent = now ? '↩ Вернуться в детство' : '✨ Повзрослеть';
+    }, 150);
+  });
+  const ov = $('#modal'); ov.hidden = false; lock(true); void ov.offsetWidth; ov.classList.add('open');
+  confetti(); $('.x', card).focus({ preventScroll: true });
+}
+function closeOverlay(ov, after) {
+  if (ov.hidden) return;
+  ov.classList.remove('open'); lock(false);
+  setTimeout(() => { ov.hidden = true; after && after(); }, 650);
+}
+function closeModal() { closeOverlay($('#modal'), () => { modalId = null; state.subject = null; redrawPhone(); }); }
+
+/* ───────── Карточка создателей ───────── */
+function renderCreators() {
+  const ce = state.edit ? 'contenteditable="true" spellcheck="false"' : '';
+  $('#crList').innerHTML = CREATORS.map((c, i) => `
+    <div class="cr-row" data-i="${i}">
+      <div class="cr-av" style="--h:${c.hue}">${esc(initials(c.name) || '?')}</div>
+      <div class="cr-tx"><b data-f="name" ${ce}>${esc(c.name)}</b><span class="role" data-f="role" ${ce}>${esc(c.role)}</span></div>
+      <div class="cr-h"><span data-f="handle" ${ce}>${esc(c.handle)}</span><button class="icon-btn" data-copy="${i}" aria-label="Копировать ник">⧉</button></div>
+    </div>`).join('');
+  $('#tgStatus').textContent = `${CREATORS.length} ${CREATORS.length === 1 ? 'участник' : CREATORS.length < 5 ? 'участника' : 'участников'} · в сети`;
+}
+function openCreators() {
+  renderCreators();
+  const ov = $('#creators'), card = $('#tgCard'), r = $('#avatarBtn').getBoundingClientRect();
+  ov.hidden = false; lock(true);
+  card.style.transformOrigin = `${r.left + r.width / 2 - card.offsetLeft}px ${r.top + r.height / 2 - card.offsetTop}px`;
+  const av = $('#avatarBtn'); av.classList.remove('flip'); void av.offsetWidth; av.classList.add('flip');
+  void ov.offsetWidth; ov.classList.add('open');
+}
+const closeCreators = () => closeOverlay($('#creators'));
+
+/* ───────── Режим редактирования ───────── */
+function setEdit(on) {
+  state.edit = on; document.body.classList.toggle('editing', on);
+  $('#editBtn').classList.toggle('on', on); $('#editBtn').textContent = on ? '✓ Готово' : '✎ Редактировать';
+  $('#swEdit').checked = on;
+  if (!$('#creators').hidden) renderCreators();
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   3D-СЦЕНА (Three.js): телефон с чётким экраном, плавающие
+   эмблемы, частицы, камера управляется прокруткой
+   ═══════════════════════════════════════════════════════════════ */
+function initThree() {
+  const THREE = window.THREE;
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, alpha: true, powerPreference: 'high-performance' }); }
+  catch (e) { return null; }
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const maxT = renderer.capabilities.maxTextureSize;
+  if (SCR.canvas.height > maxT) { initScreen(maxT); drawScreen(); }
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 60); camera.position.set(0, 0, 7);
+
+  // окружение для глянцевых отражений
+  const envScene = new THREE.Scene();
+  const sph = new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), new THREE.MeshBasicMaterial({ side: THREE.BackSide, vertexColors: true }));
+  const pa = sph.geometry.attributes.position, cols = [];
+  for (let i = 0; i < pa.count; i++) { const t = (pa.getY(i) / 10 + 1) / 2; cols.push(0.02 + 0.07 * t, 0.04 + 0.11 * t, 0.07 + 0.18 * t); }
+  sph.geometry.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); envScene.add(sph);
+  [[0xffffff, [-6, 5, 4], [5, 2], 4], [0x5ef2c2, [6, 1, 3], [2, 6], 4], [0x8b7bff, [0, -5, 5], [6, 2], 4], [0xffffff, [3, 7, -2], [4, 1.5], 5]].forEach(([col, p, sz, k]) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(sz[0], sz[1]), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(k), side: THREE.DoubleSide }));
+    m.position.set(...p); m.lookAt(0, 0, 0); envScene.add(m);
+  });
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(envScene, 0.03).texture;
+  scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(3, 4, 5); scene.add(key);
+  const rim = new THREE.PointLight(new THREE.Color(CFG.accent), 18, 14); rim.position.set(-3, 1, 3); scene.add(rim);
+
+  const rrShape = (w, h, r) => {
+    const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0, false);
+    s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2, false);
+    s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI, false);
+    s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5, false); return s;
+  };
+  const mats = {
+    mint: new THREE.MeshPhysicalMaterial({ color: CFG.accent, metalness: 0.25, roughness: 0.14, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.5, flatShading: true }),
+    dark: new THREE.MeshPhysicalMaterial({ color: 0x0b1016, metalness: 0.9, roughness: 0.2, clearcoat: 1, envMapIntensity: 1.7 }),
+    violet: new THREE.MeshPhysicalMaterial({ color: 0x8b7bff, metalness: 0.3, roughness: 0.15, clearcoat: 1, envMapIntensity: 1.4, flatShading: true }),
+    pearl: new THREE.MeshPhysicalMaterial({ color: 0xf2f6ff, metalness: 0.1, roughness: 0.08, clearcoat: 1, envMapIntensity: 1.3 }),
+  };
+
+  // телефон
+  const phoneRoot = new THREE.Group(), phone = new THREE.Group(); phoneRoot.add(phone); scene.add(phoneRoot);
+  const bodyGeo = new THREE.ExtrudeGeometry(rrShape(1.0, 1.9, 0.15), { depth: 0.07, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.025, bevelSegments: 6, curveSegments: 24 });
+  bodyGeo.center(); phone.add(new THREE.Mesh(bodyGeo, mats.dark));
+  const sGeo = new THREE.ShapeGeometry(rrShape(0.92, 1.84, 0.12), 24), sp = sGeo.attributes.position, uv = [];
+  for (let i = 0; i < sp.count; i++) uv.push(sp.getX(i) / 0.92 + 0.5, sp.getY(i) / 1.84 + 0.5);
+  sGeo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  const tex = new THREE.CanvasTexture(SCR.canvas);
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = true; tex.needsUpdate = true;
+  const screen = new THREE.Mesh(sGeo, new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+  screen.position.z = 0.067; phone.add(screen);
+  // блик на стекле
+  const gc = document.createElement('canvas'); gc.width = 256; gc.height = 512; const gx = gc.getContext('2d');
+  const gg = gx.createLinearGradient(0, 0, 256, 512); gg.addColorStop(0.3, 'rgba(255,255,255,0)'); gg.addColorStop(0.45, 'rgba(255,255,255,.34)'); gg.addColorStop(0.55, 'rgba(255,255,255,.08)'); gg.addColorStop(0.7, 'rgba(255,255,255,0)');
+  gx.fillStyle = gg; gx.fillRect(0, 0, 256, 512);
+  const glareTex = new THREE.CanvasTexture(gc);
+  const glare = new THREE.Mesh(sGeo, new THREE.MeshBasicMaterial({ map: glareTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+  glare.position.z = 0.069; phone.add(glare);
+  // боковые кнопки
+  [[-0.515, 0.35, 0.2], [-0.515, 0.08, 0.2], [0.515, 0.25, 0.3]].forEach(([x, y, h]) => { const b = new THREE.Mesh(new THREE.BoxGeometry(0.025, h, 0.04), mats.dark); b.position.set(x, y, 0); phone.add(b); });
+  // задняя крышка с логотипом
+  const bc = document.createElement('canvas'); bc.width = bc.height = 512; const bx = bc.getContext('2d');
+  const backTex = new THREE.CanvasTexture(bc); backTex.colorSpace = THREE.SRGBColorSpace; backTex.anisotropy = tex.anisotropy;
+  const drawBack = () => {
+    bx.clearRect(0, 0, 512, 512); const g = bx.createLinearGradient(0, 0, 512, 512); g.addColorStop(0, CFG.accent); g.addColorStop(1, '#8b7bff');
+    bx.strokeStyle = g; bx.lineWidth = 14; bx.beginPath(); bx.arc(256, 256, 200, 0, Math.PI * 2); bx.stroke();
+    bx.fillStyle = g; bx.font = `800 150px ${FONT}`; bx.textAlign = 'center'; bx.textBaseline = 'middle'; bx.fillText(avatarText(), 256, 270); backTex.needsUpdate = true;
+  };
+  drawBack();
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.62), new THREE.MeshBasicMaterial({ map: backTex, transparent: true, toneMapped: false }));
+  back.position.z = -0.066; back.rotation.y = Math.PI; phone.add(back);
+
+  // эмблемы
+  const starShape = (R, r) => { const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, d = i % 2 ? r : R; const x = Math.cos(a) * d, y = Math.sin(a) * d; i ? s.lineTo(x, y) : s.moveTo(x, y); } s.closePath(); return s; };
+  const starGeo = () => { const g = new THREE.ExtrudeGeometry(starShape(0.5, 0.22), { depth: 0.14, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.04, bevelSegments: 3 }); g.center(); return g; };
+  const emblems = new THREE.Group(); scene.add(emblems);
+  const giftBox = () => { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 0.5), mats.mint); const r1 = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.54, 0.1), mats.dark), r2 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.54, 0.54), mats.dark); g.add(b, r1, r2); return g; };
+  const defs = [
+    [new THREE.IcosahedronGeometry(0.4, 0), mats.mint, [-3.2, 1.6, -1.2]], [new THREE.TorusGeometry(0.5, 0.15, 24, 64), mats.dark, [3.4, -1.4, -0.5]],
+    [starGeo(), mats.mint, [-2.4, -1.8, 0.4]], [new THREE.OctahedronGeometry(0.4, 0), mats.violet, [2.6, 2.0, -1.5]],
+    [new THREE.TorusKnotGeometry(0.28, 0.09, 80, 10), mats.dark, [-3.9, -0.1, -2]], [new THREE.SphereGeometry(0.22, 32, 24), mats.pearl, [1.3, -2.3, 0.8]],
+    [starGeo(), mats.violet, [-1.1, 2.5, -0.6]], [new THREE.IcosahedronGeometry(0.34, 0), mats.dark, [4.2, 0.5, -2]],
+    [new THREE.TorusGeometry(0.4, 0.1, 20, 56), mats.mint, [0.3, -2.8, -2]], [null, null, [2.2, 0.2, 1.2]],
+  ];
+  defs.forEach(([geo, mat, pos], i) => {
+    const m = geo ? new THREE.Mesh(geo, mat) : giftBox();
+    m.userData = { bx: pos[0], by: pos[1], bz: pos[2], ph: i * 1.7, spd: 0.5 + (i % 4) * 0.18, rx: (RM ? 0 : 0.2) + (i % 3) * 0.12, ry: (RM ? 0 : 0.3) + (i % 2) * 0.15 };
+    m.rotation.set(i, i * 0.7, 0); emblems.add(m);
+  });
+
+  // частицы
+  const mobile = innerWidth < 800, PN = mobile ? 180 : 420, pp = new Float32Array(PN * 3);
+  for (let i = 0; i < PN; i++) { pp[i * 3] = (Math.random() - 0.5) * 18; pp[i * 3 + 1] = (Math.random() - 0.5) * 11; pp[i * 3 + 2] = (Math.random() - 0.5) * 10 - 1; }
+  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
+  const sc = document.createElement('canvas'); sc.width = sc.height = 64; const sx = sc.getContext('2d'); const sg = sx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  sg.addColorStop(0, 'rgba(255,255,255,1)'); sg.addColorStop(0.4, 'rgba(255,255,255,.5)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); sx.fillStyle = sg; sx.fillRect(0, 0, 64, 64);
+  const points = new THREE.Points(pg, new THREE.PointsMaterial({ size: 0.07, map: new THREE.CanvasTexture(sc), transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending, color: new THREE.Color(CFG.accent) }));
+  scene.add(points);
+
+  // раскадровка камеры по секциям
+  const sections = ['#hero', '#class', '#stats', '#settings', '#faq'].map((s) => $(s));
+  let tops = [], aspect = 1, W = 8, H = 4.4;
+  const layout = () => { tops = sections.map((s) => s.getBoundingClientRect().top + scrollY); };
+  const PI = Math.PI;
+  const keyframes = (w, h, desk) => desk ? [
+    { px: w * .2, py: 0, rx: .06, ry: -.42, rz: 0, s: 1.45, op: 1, sp: 1 },
+    { px: -w * .3, py: .1, rx: 0, ry: .75, rz: .05, s: 1.1, op: .6, sp: 1.1 },
+    { px: w * .3, py: -.1, rx: .1, ry: PI, rz: -.1, s: 1, op: .5, sp: .9 },
+    { px: w * .27, py: 0, rx: 0, ry: PI * 2 - .25, rz: 0, s: 1.55, op: 1, sp: .8 },
+    { px: 0, py: .1, rx: .05, ry: PI * 2 + .35, rz: 0, s: .9, op: .35, sp: 1.2 },
+  ] : [
+    { px: 0, py: -h * .2, rx: .05, ry: -.3, rz: 0, s: 1.05, op: 1, sp: 1 },
+    { px: w * .36, py: h * .3, rx: 0, ry: .6, rz: .1, s: .55, op: .3, sp: 1 },
+    { px: -w * .3, py: -h * .3, rx: .1, ry: PI, rz: -.1, s: .6, op: .25, sp: 1 },
+    { px: w * .3, py: h * .25, rx: 0, ry: PI * 2 - .3, rz: 0, s: .6, op: .3, sp: 1 },
+    { px: 0, py: 0, rx: 0, ry: PI * 2 + .3, rz: 0, s: .8, op: .15, sp: 1 },
+  ];
+  const target = () => {
+    const K = keyframes(W, H, aspect > 1.15), y = scrollY + innerHeight * .55; let i = 0;
+    for (let j = 0; j < tops.length; j++) if (y >= tops[j]) i = j;
+    const nx = Math.min(i + 1, K.length - 1), span = (tops[nx] - tops[i]) || 1;
+    let f = clamp(((y - tops[i]) / span - .5) / .5, 0, 1); f = f * f * (3 - 2 * f); if (i === K.length - 1) f = 0;
+    const out = {}; for (const k in K[0]) out[k] = K[i][k] + (K[nx][k] - K[i][k]) * f; return out;
+  };
+  const resize = () => {
+    renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+    aspect = camera.aspect; H = 2 * 7 * Math.tan(THREE.MathUtils.degToRad(17.5)); W = H * aspect; layout();
+  };
+  addEventListener('resize', resize); resize();
+  const cur = target(); // старт без «перелёта»
+  const ptr = { x: 0, y: 0 }, ps = { x: 0, y: 0 };
+  addEventListener('pointermove', (e) => { ptr.x = (e.clientX / innerWidth - .5) * 2; ptr.y = (e.clientY / innerHeight - .5) * 2; }, { passive: true });
+
+  let raf = 0, last = performance.now(), t = 0;
+  const frame = (now) => {
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; t += dt;
+    const tg = target(), k = 1 - Math.exp(-dt * 3.2);
+    for (const key in tg) cur[key] += (tg[key] - cur[key]) * k;
+    const pk = 1 - Math.exp(-dt * 5); ps.x += (ptr.x - ps.x) * pk; ps.y += (ptr.y - ps.y) * pk;
+    const amp = RM ? 0.2 : 1, breath = 1 + Math.sin(t * 0.9) * 0.012 * amp;
+    phoneRoot.position.set(cur.px, cur.py + Math.sin(t * 1.1) * 0.06 * amp, 0);
+    phoneRoot.scale.setScalar(cur.s * breath);
+    phone.rotation.set(cur.rx + ps.y * 0.12, cur.ry + ps.x * 0.3, cur.rz + Math.sin(t * 0.7) * 0.02 * amp);
+    glareTex.offset.x = -ps.x * 0.25; glareTex.offset.y = ps.y * 0.15;
+    camera.position.x = ps.x * 0.3; camera.position.y = -ps.y * 0.2; camera.lookAt(0, 0, 0);
+    const xs = Math.min(1.15, W / 8), ys = Math.min(1, H / 5.2), es = aspect > 1.15 ? 1 : 0.7;
+    emblems.children.forEach((m) => {
+      const u = m.userData;
+      m.position.set(u.bx * xs * cur.sp, u.by * ys + Math.sin(t * u.spd + u.ph) * 0.2 * amp - scrollY * 0.0004, u.bz);
+      m.rotation.x += dt * u.rx; m.rotation.y += dt * u.ry; m.scale.setScalar(es);
+    });
+    points.rotation.y = t * 0.02 * amp; points.position.y = scrollY * 0.0005;
+    renderer.domElement.style.opacity = cur.op.toFixed(3);
+    renderer.render(scene, camera);
+  };
+  return {
+    start() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } },
+    stop() { cancelAnimationFrame(raf); raf = 0; },
+    screenUpdated() { tex.needsUpdate = true; },
+    setAccent(hex) { mats.mint.color.set(hex); points.material.color.set(hex); rim.color.set(hex); drawBack(); },
+    setParticles(on) { points.visible = on; },
+    layout,
+  };
+}
+function loadScript(urls) {
+  return new Promise((res, rej) => {
+    let i = 0;
+    const next = () => {
+      if (i >= urls.length) return rej();
+      const s = document.createElement('script'), timer = setTimeout(() => { s.remove(); next(); }, 20000);
+      s.src = urls[i++]; s.onload = () => { clearTimeout(timer); res(); }; s.onerror = () => { clearTimeout(timer); next(); };
+      document.head.appendChild(s);
+    };
+    next();
+  });
+}
+function setFx(on) {
+  state.fx = on; $('#swFx').checked = on;
+  const fb = $('#phoneFb');
+  if (on && scene3d) { document.body.classList.remove('no-3d'); $('#gl').style.display = ''; scene3d.start(); if (SCR.canvas.parentNode === fb) fb.removeChild(SCR.canvas); }
+  else { document.body.classList.add('no-3d'); $('#gl').style.display = 'none'; scene3d && scene3d.stop(); if (SCR.canvas.parentNode !== fb) fb.appendChild(SCR.canvas); }
+}
+
+/* ───────── Интерфейс: события ───────── */
+function bindUI() {
+  // переключатель
+  $$('#toggle button').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.m)));
+  // карточки
+  const grid = $('#grid');
+  grid.addEventListener('click', (e) => { if (e.target.closest('[data-up]')) return; const c = e.target.closest('.p-card'); if (c) openModal(byId(c.dataset.id)); });
+  grid.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('p-card')) { e.preventDefault(); openModal(byId(e.target.dataset.id)); } });
+  grid.addEventListener('pointermove', (e) => {
+    const c = e.target.closest('.p-card'); if (!c || e.pointerType === 'touch') return;
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+    c.style.setProperty('--ry', (x - .5) * 10 + 'deg'); c.style.setProperty('--rx', (.5 - y) * 8 + 'deg');
+  });
+  grid.addEventListener('pointerleave', (e) => { if (modalId) return; state.subject = null; redrawPhone(); }, true);
+  grid.addEventListener('pointerover', (e) => {
+    const c = e.target.closest('.p-card'); if (!c || e.pointerType === 'touch' || modalId) return;
+    if (state.subject !== byId(c.dataset.id)) { state.subject = byId(c.dataset.id); redrawPhone(); }
+  });
+  grid.addEventListener('pointerout', (e) => { const c = e.target.closest('.p-card'); if (c) { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); } });
+  // загрузка фото
+  const file = $('#file'); let pending = null;
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-up]'); if (!b) return;
+    const id = b.dataset.id; if (!id) return;
+    pending = { id, field: b.dataset.up === 'mode' ? (state.mode === 'now' ? 'photoNow' : 'photoArchive') : b.dataset.up };
+    file.click();
+  });
+  file.addEventListener('change', () => {
+    const f = file.files && file.files[0];
+    if (f && pending) { overrides[`${pending.id}:${pending.field}`] = URL.createObjectURL(f); refreshPhotos(pending.id); toast('Фото загружено (предпросмотр)'); }
+    file.value = ''; pending = null;
+  });
+  // оверлеи
+  document.addEventListener('click', (e) => {
+    const cl = e.target.closest('[data-close]'); if (!cl) return;
+    if (cl.closest('#modal')) closeModal(); else if (cl.closest('#creators')) closeCreators();
+  });
+  addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!$('#modal').hidden) closeModal(); else if (!$('#creators').hidden) closeCreators(); });
+  // создатели
+  ['#avatarBtn', '#heroCreators', '#footCreators'].forEach((s) => $(s).addEventListener('click', openCreators));
+  $('#crList').addEventListener('click', (e) => { const b = e.target.closest('[data-copy]'); if (b) copyText(CREATORS[+b.dataset.copy].handle); });
+  $('#crList').addEventListener('input', (e) => {
+    const f = e.target.dataset.f, row = e.target.closest('.cr-row'); if (!f || !row) return;
+    CREATORS[+row.dataset.i][f] = e.target.textContent;
+    if (f === 'name') $('.cr-av', row).textContent = initials(e.target.textContent) || '?';
+  });
+  $('#crWrite').addEventListener('click', () => { const c = CREATORS[0]; if (c.url) window.open(c.url, '_blank', 'noopener'); else copyText(c.handle); });
+  $('#crCopyAll').addEventListener('click', () => copyText(CREATORS.map((c) => c.handle).join(' ')));
+  // редактирование и настройки
+  $('#editBtn').addEventListener('click', () => setEdit(!state.edit));
+  $('#swEdit').addEventListener('change', (e) => setEdit(e.target.checked));
+  $('#swFx').addEventListener('change', (e) => setFx(e.target.checked));
+  $('#swParticles').addEventListener('change', (e) => { state.particles = e.target.checked; scene3d && scene3d.setParticles(e.target.checked); });
+  $$('[data-bind]').forEach((inp) => { inp.value = CFG[inp.dataset.bind]; inp.addEventListener('input', () => { CFG[inp.dataset.bind] = inp.value; applyConfig(true); }); });
+  $('#swatches').innerHTML = ACCENTS.map((c) => `<button class="swatch" style="--c:${c}" data-c="${c}" aria-label="Цвет ${c}"></button>`).join('');
+  $('#swatches').addEventListener('click', (e) => { const b = e.target.closest('.swatch'); if (b) { CFG.accent = b.dataset.c; applyConfig(true); } });
+  $('#resetBtn').addEventListener('click', () => { try { localStorage.removeItem('vignette-cfg'); } catch (e) {} Object.assign(CFG, CLASS_INFO); $$('[data-bind]').forEach((i) => (i.value = CFG[i.dataset.bind])); applyConfig(true); toast('Настройки сброшены'); });
+}
+
+/* ───────── Эффекты: появление, счётчики, курсор, магниты ───────── */
+function bindMotion() {
+  document.body.classList.add('rv-on');
+  const count = (el) => {
+    const to = +el.dataset.count || 0, t0 = performance.now();
+    const step = (n) => { const p = clamp((n - t0) / 1400, 0, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
+    $$('[data-count]', e.target).forEach(count); if (e.target.dataset.count) count(e.target);
+  }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  $$('.rv').forEach((el) => io.observe(el));
+  setTimeout(() => $$('.rv:not(.in)').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight) el.classList.add('in'); }), 1500);
+  if (matchMedia('(hover:hover)').matches) {
+    const cur = $('#cursor');
+    addEventListener('pointermove', (e) => { cur.style.opacity = 1; cur.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; }, { passive: true });
+    document.addEventListener('pointermove', (e) => {
+      const m = e.target.closest && e.target.closest('.mag'); if (!m) return;
+      const r = m.getBoundingClientRect(); m.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px,${(e.clientY - r.top - r.height / 2) * .3}px)`;
+    });
+    document.addEventListener('pointerout', (e) => { const m = e.target.closest && e.target.closest('.mag'); if (m) m.style.transform = ''; });
+  }
+}
+
+/* ───────── Запуск ───────── */
+initScreen();
+buildGrid();
+bindUI();
+applyConfig();
+updateStats();
+drawScreen();
+bindMotion();
+$('#phoneFb').appendChild(SCR.canvas);
+document.body.classList.add('no-3d'); $('#gl').style.display = 'none';
+
+// 3D подгружается отдельно: если CDN недоступен, страница всё равно работает
+loadScript(['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js', 'https://unpkg.com/three@0.160.0/build/three.min.js'])
+  .then(() => {
+    try { scene3d = initThree(); } catch (e) { console.error(e); scene3d = null; }
+    if (scene3d) { setFx(true); scene3d.setParticles(state.particles); redrawPhone(); }
+  })
+  .catch(() => {});
+addEventListener('load', () => scene3d && scene3d.layout());
+if ('ResizeObserver' in window) new ResizeObserver(() => scene3d && scene3d.layout()).observe(document.body);
+</script>
+</body>
+</html>
